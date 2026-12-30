@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Study Saga, votre tableau de bord gamifié pour organiser vos missions scolaires et suivre vos révisions." />
+    <title>Study Saga — Tableau de bord</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#accueil" aria-label="Study Saga, accueil">
+          <span class="brand-mark">S</span>
+          <span>
+            <strong>STUDY SAGA</strong>
+            <small>Build your mind</small>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a class="active" href="#accueil">Accueil</a>
+          <a href="#missions">Missions</a>
+          <a href="#revisions">Révisions</a>
+          <a href="#progression">Progression</a>
+        </nav>
+        <div class="local-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Système local</strong>
+            <p>Vos données restent sur cet appareil.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar" id="accueil">
+          <div>
+            <p class="eyebrow">Tableau de bord</p>
+            <h1>Bonjour, <span id="profile-name">Kael</span></h1>
+          </div>
+          <button class="secondary-button" id="reset-button" type="button">Réinitialiser</button>
+        </header>
+
+        <section class="hero-grid" aria-label="Profil et statistiques">
+          <article class="card profile-card">
+            <div class="profile-heading">
+              <div class="avatar" aria-hidden="true">K</div>
+              <div>
+                <p class="eyebrow">Compagnon · Repos</p>
+                <h2 id="profile-name-card">Kael</h2>
+                <p id="rank-label">Rang E · Recrue · Niveau 1</p>
+              </div>
+              <span class="xp-pill">+<span id="today-xp">0</span> XP</span>
+            </div>
+            <div class="progress-label">
+              <span>Progression XP</span>
+              <strong id="xp-label">0 / 100 XP</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="xp-progress"></span>
+            </div>
+            <p class="muted" id="next-level-label">Prochaine évolution · niveau 2</p>
+          </article>
+
+          <div class="stats-grid">
+            <article class="card stat-card">
+              <span class="stat-icon">◷</span>
+              <p>Temps réellement actif</p>
+              <strong id="active-time">0 min</strong>
+              <small>Aujourd’hui</small>
+            </article>
+            <article class="card stat-card">
+              <span class="stat-icon">✓</span>
+              <p>Missions accomplies</p>
+              <strong id="missions-count">0/2</strong>
+              <small id="streak-label">Série de 0 jour</small>
+            </article>
+            <article class="card stat-card">
+              <span class="stat-icon">↻</span>
+              <p>Révisions à faire</p>
+              <strong id="revisions-count">0</strong>
+              <small>Aucun retard</small>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="missions">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Votre planning personnel, sans surcharge</p>
+              <h2>Missions du jour</h2>
+            </div>
+            <span class="soft-badge">2 missions</span>
+          </div>
+          <div class="mission-list" id="mission-list"></div>
+        </section>
+
+        <section class="section" id="revisions">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">La mémoire se renforce avec des rappels réguliers</p>
+              <h2>Centre des révisions</h2>
+            </div>
+            <span class="soft-badge" id="revision-badge">0 à effectuer</span>
+          </div>
+          <div class="card revision-panel">
+            <form class="revision-form" id="revision-form">
+              <label>
+                <span>Chapitre</span>
+                <input id="revision-name" name="name" type="text" placeholder="Ex. Les fractions" required />
+              </label>
+              <label>
+                <span>Matière</span>
+                <select id="revision-subject" name="subject">
+                  <option>Mathématiques</option>
+                  <option>Physique-Chimie</option>
+                  <option>SVT</option>
+                  <option>Français</option>
+                  <option>Histoire-Géographie</option>
+                  <option>Anglais</option>
+                </select>
+              </label>
+              <button class="primary-button" type="submit">Ajouter une révision</button>
+            </form>
+            <div class="revision-list" id="revision-list"></div>
+          </div>
+        </section>
+
+        <section class="section" id="progression">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Le programme s’adapte, sans jamais vous imposer un changement</p>
+              <h2>Progression scolaire</h2>
+            </div>
+          </div>
+          <div class="card progress-panel">
+            <div class="subject-progress" id="subject-progress"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Des matières ciblées pour approfondir sans tout mélanger</p>
+              <h2>Organisation du week-end</h2>
+            </div>
+          </div>
+          <div class="weekend-grid">
+            <article class="card weekend-card">
+              <span class="weekend-icon">A</span>
+              <div>
+                <p class="eyebrow">Matin · Humanités et langues</p>
+                <h3>Dates, cartes, plans et vocabulaire</h3>
+                <p class="muted">Une séance courte pour construire des repères durables.</p>
+              </div>
+            </article>
+            <article class="card weekend-card">
+              <span class="weekend-icon">M</span>
+              <div>
+                <p class="eyebrow">Soir · Mathématiques</p>
+                <h3>Série d’exercices sans cahier</h3>
+                <p class="muted">Une mission ciblée pour vérifier vos acquis.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
